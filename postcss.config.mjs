@@ -1,5 +1,6 @@
-const config = {
-  plugins: ["@tailwindcss/postcss"],
-};
-
-export default config;
+// root/postcss.config.mjs
+export default {
+  plugins: {
+    '@tailwindcss/postcss': {},   // <-- v4 needs this plugin
+  },
+}

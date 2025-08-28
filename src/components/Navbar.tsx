@@ -1,42 +1,53 @@
-// src/components/Navbar.tsx
 "use client";
+
 import Link from "next/link";
-import Image from "next/image";
+import { BookOpenCheck, Menu } from "lucide-react";
+import { useState } from "react";
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-zinc-200/70 bg-white/80 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-950/70">
-      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2">
-          <Image
-            src="/favicon.ico"
-            width={24}
-            height={24}
-            alt="Logo"
-            className="rounded"
-          />
-          <span className="font-semibold">Qur’an Blog</span>
+    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/60 bg-white/80 backdrop-blur-md dark:border-white/10 dark:bg-zinc-950/70">
+      <div className="container mx-auto flex items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2 font-semibold">
+          <BookOpenCheck size={20} />
+          <span>Qur’an Blog</span>
         </Link>
 
-        <ul className="flex items-center gap-5 text-sm">
-          <li>
-            <Link
-              href="/"
-              className="text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white"
-            >
+        {/* Desktop nav */}
+        <nav className="hidden items-center gap-6 md:flex">
+          <Link href="/" className="nav-link">
+            Home
+          </Link>
+          <a href="#tips" className="nav-link">
+            Qur’an Tips
+          </a>
+        </nav>
+
+        {/* Mobile menu button */}
+        <button
+          className="inline-flex items-center justify-center rounded-md p-2 hover:bg-zinc-100 dark:hover:bg-zinc-900 md:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Toggle menu"
+        >
+          <Menu />
+        </button>
+      </div>
+
+      {/* Mobile dropdown */}
+      {open && (
+        <div className="border-t border-zinc-200/60 bg-white dark:border-white/10 dark:bg-zinc-950 md:hidden">
+          <div className="container mx-auto flex flex-col px-4 py-2 sm:px-6 lg:px-8">
+            <Link href="/" className="py-2" onClick={() => setOpen(false)}>
               Home
             </Link>
-          </li>
-          <li>
-            <Link
-              href="/tips"
-              className="text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white"
-            >
-              Quran Tips
-            </Link>
-          </li>
-        </ul>
-      </nav>
+            <a href="#tips" className="py-2" onClick={() => setOpen(false)}>
+              Qur’an Tips
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

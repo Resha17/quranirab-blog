@@ -1,36 +1,29 @@
-// src/app/page.tsx
-import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
 import PostCard from "@/components/PostCard";
 import { getAllPosts } from "@/data/posts";
 
 export default function HomePage() {
-  const all = getAllPosts();
+  const items = getAllPosts().slice(0, 3);
 
   return (
-    <>
-      <Navbar />
-      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        {/* Hero / Intro */}
-        <section className="mb-10">
-          <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-            Qur’an Blog
-          </h1>
-          <p className="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-300">
-            Practical tips for reading, memorizing, and reflecting on the Qur’an.
-            These are placeholder posts—once the design is set, we’ll swap in the
-            real content.
-          </p>
-        </section>
+    <main className="px-4 sm:px-6 lg:px-8">
+      {/* Hero section */}
+      <Hero />
 
-        {/* Grid of posts */}
-        <section>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {all.map((post) => (
+      {/* Blog preview */}
+      <section className="mx-auto mt-12 max-w-6xl">
+        <h2 className="mb-6 text-3xl font-extrabold text-black">
+          Qur’an Blog
+        </h2>
+
+        <div className="rounded-xl border border-gray-300 bg-white p-6 shadow-md">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {items.map((post) => (
               <PostCard key={post.slug} post={post} />
             ))}
           </div>
-        </section>
-      </main>
-    </>
+        </div>
+      </section>
+    </main>
   );
 }
